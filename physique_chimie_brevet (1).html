@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Physique-Chimie — Brevet 4ème Secondaire</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --cyan: #00D4FF;
+  --cyan-dim: rgba(0,212,255,0.15);
+  --cyan-border: rgba(0,212,255,0.3);
+  --orange: #FF6B35;
+  --orange-dim: rgba(255,107,53,0.15);
+  --green: #00FF88;
+  --green-dim: rgba(0,255,136,0.15);
+  --red: #FF4466;
+  --bg: #080C14;
+  --bg2: #0D1520;
+  --bg3: #121B28;
+  --bg4: #18232F;
+  --text: #E8F0F8;
+  --text-dim: rgba(232,240,248,0.6);
+  --border: rgba(0,212,255,0.2);
+  --radius: 8px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;font-size:15px;line-height:1.7;min-height:100vh}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:200;background:rgba(8,12,20,0.97);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 1.5rem;height:58px}
+.nav-logo{font-family:'Orbitron',monospace;font-size:1rem;color:var(--cyan);letter-spacing:0.08em;text-decoration:none}
+.nav-logo span{color:var(--orange)}
+.nav-tabs{display:flex;gap:2px}
+.nav-tab{background:none;border:none;color:var(--text-dim);padding:6px 12px;border-radius:6px;cursor:pointer;font-size:13px;font-family:'Inter',sans-serif;transition:all .2s}
+.nav-tab:hover,.nav-tab.active{background:var(--cyan-dim);color:var(--cyan);border:1px solid var(--cyan-border)}
+.nav-tab{border:1px solid transparent}
+
+/* PAGES */
+.page{display:none;min-height:calc(100vh - 58px)}
+.page.active{display:block}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,var(--bg) 0%,var(--bg3) 100%);padding:3rem 1.5rem 2rem;text-align:center;border-bottom:1px solid var(--border);position:relative;overflow:hidden}
+.hero::before{content:'⚡';position:absolute;font-size:200px;opacity:0.03;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none}
+.hero-label{font-family:'Orbitron',monospace;font-size:11px;letter-spacing:.2em;color:var(--cyan);text-transform:uppercase;margin-bottom:.5rem}
+.hero h1{font-family:'Orbitron',monospace;font-size:clamp(1.4rem,4vw,2.2rem);font-weight:900;color:var(--text);margin-bottom:.5rem}
+.hero h1 span{color:var(--cyan)}
+.hero p{color:var(--text-dim);font-size:.9rem;max-width:500px;margin:0 auto 1.5rem}
+.hero-stats{display:flex;justify-content:center;gap:2rem;flex-wrap:wrap}
+.stat{text-align:center}
+.stat-n{font-family:'Orbitron',monospace;font-size:1.6rem;font-weight:700;color:var(--cyan)}
+.stat-l{font-size:11px;color:var(--text-dim);letter-spacing:.05em}
+
+/* SECTIONS GRID */
+.modules{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem;padding:1.5rem}
+.module-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:1.4rem;cursor:pointer;transition:all .2s;position:relative;overflow:hidden}
+.module-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--cyan);transform:scaleX(0);transform-origin:left;transition:.3s}
+.module-card:hover{border-color:var(--cyan);transform:translateY(-2px)}
+.module-card:hover::before{transform:scaleX(1)}
+.module-card.orange::before{background:var(--orange)}
+.module-card.orange:hover{border-color:var(--orange)}
+.module-icon{font-size:2rem;margin-bottom:.7rem}
+.module-title{font-family:'Orbitron',monospace;font-size:.85rem;color:var(--cyan);margin-bottom:.4rem;letter-spacing:.05em}
+.module-card.orange .module-title{color:var(--orange)}
+.module-desc{font-size:.82rem;color:var(--text-dim);line-height:1.5}
+.module-count{position:absolute;top:.8rem;right:.8rem;background:var(--cyan-dim);border:1px solid var(--cyan-border);color:var(--cyan);font-size:11px;padding:2px 8px;border-radius:20px;font-family:'Orbitron',monospace}
+.module-card.orange .module-count{background:var(--orange-dim);border-color:rgba(255,107,53,.3);color:var(--orange)}
+
+/* CONTENT AREA */
+.content-area{padding:1.5rem;max-width:900px;margin:0 auto}
+.back-btn{background:none;border:1px solid var(--border);color:var(--text-dim);padding:6px 14px;border-radius:6px;cursor:pointer;font-size:13px;margin-bottom:1rem;display:inline-flex;align-items:center;gap:.5rem;transition:all .2s}
+.back-btn:hover{border-color:var(--cyan);color:var(--cyan)}
+
+/* REGLES */
+.rule-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:1rem;overflow:hidden}
+.rule-header{background:var(--cyan-dim);border-bottom:1px solid var(--cyan-border);padding:.8rem 1.2rem;display:flex;align-items:center;gap:.8rem;cursor:pointer}
+.rule-header h3{font-family:'Orbitron',monospace;font-size:.8rem;color:var(--cyan);letter-spacing:.06em;flex:1}
+.rule-header .toggle{color:var(--cyan);transition:.3s;font-size:1.1rem}
+.rule-body{padding:1.2rem;display:none}
+.rule-body.open{display:block}
+.formula-box{background:var(--bg3);border:1px solid var(--cyan-border);border-radius:6px;padding:.8rem 1rem;margin:.6rem 0;font-family:'JetBrains Mono',monospace;font-size:.9rem;color:var(--cyan);text-align:center}
+.rule-body p{font-size:.87rem;color:var(--text-dim);margin-bottom:.5rem}
+.rule-body ul{padding-left:1.2rem;font-size:.87rem;color:var(--text-dim)}
+.rule-body ul li{margin-bottom:.3rem}
+.example-box{background:var(--orange-dim);border:1px solid rgba(255,107,53,.3);border-radius:6px;padding:.8rem 1rem;margin-top:.6rem;font-size:.85rem}
+.example-box .ex-label{font-size:11px;color:var(--orange);letter-spacing:.1em;font-family:'Orbitron',monospace;margin-bottom:.3rem}
+
+/* QUIZ */
+.quiz-container{padding:1.5rem;max-width:750px;margin:0 auto}
+.quiz-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.2rem;flex-wrap:wrap;gap:.5rem}
+.quiz-progress-bar{width:100%;height:6px;background:var(--bg3);border-radius:3px;margin-bottom:1.2rem;overflow:hidden}
+.quiz-progress-fill{height:100%;background:linear-gradient(90deg,var(--cyan),var(--green));border-radius:3px;transition:width .5s ease}
+.timer-ring{width:60px;height:60px;position:relative;flex-shrink:0}
+.timer-ring svg{transform:rotate(-90deg)}
+.timer-text{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Orbitron',monospace;font-size:.75rem;font-weight:700;color:var(--cyan)}
+.timer-ring.warning .timer-text{color:var(--orange)}
+.timer-ring.danger .timer-text{color:var(--red)}
+.q-label{font-size:11px;color:var(--text-dim);letter-spacing:.1em;font-family:'Orbitron',monospace}
+.q-score{font-family:'Orbitron',monospace;font-size:.85rem;color:var(--green)}
+.question-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:1.4rem;margin-bottom:1rem;animation:fadeIn .3s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.q-theme{font-size:11px;color:var(--cyan);letter-spacing:.08em;font-family:'Orbitron',monospace;margin-bottom:.5rem}
+.q-text{font-size:.95rem;line-height:1.6;margin-bottom:1.2rem}
+.options{display:flex;flex-direction:column;gap:.5rem}
+.option{background:var(--bg3);border:1px solid var(--bg4);border-radius:6px;padding:.75rem 1rem;cursor:pointer;transition:all .2s;font-size:.88rem;text-align:left;display:flex;align-items:center;gap:.7rem;color:var(--text)}
+.option:hover{border-color:var(--cyan-border);background:var(--cyan-dim)}
+.option.correct{background:var(--green-dim);border-color:rgba(0,255,136,.4);color:var(--green)}
+.option.wrong{background:rgba(255,68,102,.1);border-color:rgba(255,68,102,.4);color:var(--red)}
+.option.reveal{background:var(--green-dim);border-color:rgba(0,255,136,.3);opacity:.7}
+.option-letter{font-family:'Orbitron',monospace;font-size:.7rem;width:22px;height:22px;border-radius:50%;background:var(--bg);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.feedback-box{padding:.9rem 1.2rem;border-radius:6px;margin-top:.8rem;font-size:.87rem;animation:fadeIn .2s ease}
+.feedback-box.correct-fb{background:var(--green-dim);border:1px solid rgba(0,255,136,.3);color:var(--green)}
+.feedback-box.wrong-fb{background:rgba(255,68,102,.08);border:1px solid rgba(255,68,102,.3);color:#ff8899}
+.quiz-nav{display:flex;gap:.8rem;margin-top:1rem;justify-content:space-between}
+.btn{padding:9px 20px;border-radius:6px;cursor:pointer;font-family:'Inter',sans-serif;font-size:.85rem;font-weight:500;border:none;transition:all .2s}
+.btn-cyan{background:var(--cyan);color:var(--bg);font-weight:600}
+.btn-cyan:hover{background:#33DDFF}
+.btn-outline{background:none;border:1px solid var(--border);color:var(--text-dim)}
+.btn-outline:hover{border-color:var(--cyan);color:var(--cyan)}
+.btn-orange{background:var(--orange);color:#fff;font-weight:600}
+.btn-orange:hover{background:#ff8055}
+
+/* RESULT */
+.result-screen{text-align:center;padding:2rem 1rem}
+.result-circle{width:120px;height:120px;border-radius:50%;border:3px solid var(--cyan);display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0 auto 1.5rem;background:var(--cyan-dim)}
+.result-circle .big{font-family:'Orbitron',monospace;font-size:2rem;font-weight:900;color:var(--cyan)}
+.result-circle .small{font-size:.75rem;color:var(--text-dim)}
+.result-msg{font-size:1rem;margin-bottom:.5rem}
+.result-sub{font-size:.85rem;color:var(--text-dim);margin-bottom:1.5rem}
+.result-breakdown{display:flex;justify-content:center;gap:2rem;margin-bottom:1.5rem;flex-wrap:wrap}
+.rb-item{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:.7rem 1.2rem;text-align:center}
+.rb-n{font-family:'Orbitron',monospace;font-size:1.3rem;font-weight:700}
+.rb-n.g{color:var(--green)}.rb-n.r{color:var(--red)}.rb-n.c{color:var(--cyan)}
+.rb-l{font-size:11px;color:var(--text-dim)}
+
+/* EXERCICES */
+.ex-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:1rem;overflow:hidden}
+.ex-head{padding:1rem 1.2rem;display:flex;align-items:center;justify-content:space-between;cursor:pointer;border-bottom:1px solid transparent;transition:.2s}
+.ex-head:hover{border-bottom-color:var(--border)}
+.ex-title{font-family:'Orbitron',monospace;font-size:.8rem;color:var(--cyan);letter-spacing:.05em}
+.ex-year{font-size:11px;color:var(--orange);background:var(--orange-dim);border:1px solid rgba(255,107,53,.3);padding:2px 8px;border-radius:20px;font-family:'Orbitron',monospace}
+.ex-body{padding:1.2rem;display:none;border-top:1px solid var(--border)}
+.ex-body.open{display:block}
+.step{margin-bottom:1rem;padding:.8rem;background:var(--bg3);border-radius:6px;border-left:3px solid var(--cyan)}
+.step-q{font-size:.88rem;margin-bottom:.5rem;font-weight:500}
+.step-a{font-size:.85rem;color:var(--text-dim)}
+.step-a .formula{color:var(--cyan);font-family:'JetBrains Mono',monospace}
+.step.orange{border-left-color:var(--orange)}
+
+/* ENTRAINEMENT */
+.train-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1rem;padding:1.5rem}
+.train-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:1.2rem;cursor:pointer;transition:all .2s;text-align:center}
+.train-card:hover{border-color:var(--green);transform:translateY(-2px)}
+.train-icon{font-size:2.2rem;margin-bottom:.6rem}
+.train-title{font-family:'Orbitron',monospace;font-size:.78rem;color:var(--green);letter-spacing:.06em;margin-bottom:.3rem}
+.train-desc{font-size:.8rem;color:var(--text-dim)}
+.train-badge{display:inline-block;margin-top:.5rem;font-size:11px;background:var(--green-dim);border:1px solid rgba(0,255,136,.3);color:var(--green);padding:2px 8px;border-radius:20px;font-family:'Orbitron',monospace}
+
+/* FLASHCARD */
+.flashcard-wrap{max-width:600px;margin:0 auto;padding:1.5rem}
+.flashcard{background:var(--bg2);border:1px solid var(--border);border-radius:12px;min-height:250px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2rem;text-align:center;cursor:pointer;transition:all .3s;position:relative;user-select:none}
+.flashcard:hover{border-color:var(--cyan);box-shadow:0 0 20px rgba(0,212,255,.1)}
+.fc-hint{position:absolute;top:.8rem;right:.8rem;font-size:11px;color:var(--text-dim);opacity:.6}
+.fc-theme{font-size:11px;color:var(--cyan);letter-spacing:.1em;font-family:'Orbitron',monospace;margin-bottom:.8rem}
+.fc-front{font-size:1.05rem;font-weight:500;line-height:1.6}
+.fc-back{display:none;color:var(--cyan);font-size:.95rem;line-height:1.6}
+.fc-back .fc-formula{font-family:'JetBrains Mono',monospace;font-size:1.1rem;display:block;margin:.5rem 0;color:var(--green)}
+.flashcard.flipped .fc-front{display:none}
+.flashcard.flipped .fc-back{display:block}
+.flashcard.flipped{border-color:var(--cyan);background:var(--bg3)}
+.fc-nav{display:flex;justify-content:center;gap:1rem;margin-top:1rem;align-items:center}
+.fc-counter{font-family:'Orbitron',monospace;font-size:.8rem;color:var(--text-dim)}
+
+/* QCM RAPIDE */
+.qcm-wrap{max-width:700px;margin:0 auto;padding:1.5rem}
+.theme-selector{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.2rem}
+.theme-btn{background:var(--bg3);border:1px solid var(--border);color:var(--text-dim);padding:5px 12px;border-radius:20px;cursor:pointer;font-size:.8rem;transition:all .2s}
+.theme-btn:hover,.theme-btn.active{background:var(--cyan-dim);border-color:var(--cyan-border);color:var(--cyan)}
+
+/* SECTION TITLES */
+.section-title{font-family:'Orbitron',monospace;font-size:.9rem;color:var(--cyan);letter-spacing:.1em;padding:1rem 1.5rem .3rem;text-transform:uppercase;border-bottom:1px solid var(--border);margin-bottom:0}
+
+/* RESPONSIVE */
+@media(max-width:600px){
+  nav{padding:0 .8rem}
+  .nav-logo{font-size:.8rem}
+  .nav-tab{padding:5px 8px;font-size:12px}
+  .modules,.train-grid{grid-template-columns:1fr;padding:1rem}
+  .quiz-container,.flashcard-wrap,.qcm-wrap{padding:1rem}
+}
+
+/* SCROLL */
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--cyan-border);border-radius:3px}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#">⚡ Physique<span>-Chimie</span></a>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="showPage('accueil')">🏠</button>
+    <button class="nav-tab" onclick="showPage('regles')">📐 Règles</button>
+    <button class="nav-tab" onclick="showPage('quiz')">🎯 Quiz</button>
+    <button class="nav-tab" onclick="showPage('exercices')">📝 Exercices</button>
+    <button class="nav-tab" onclick="showPage('entrainement')">⚡ Training</button>
+  </div>
+</nav>
+
+<!-- PAGE ACCUEIL -->
+<div id="page-accueil" class="page active">
+  <div class="hero">
+    <div class="hero-label">Révision Brevet — 4ème Secondaire</div>
+    <h1>Physique <span>&</span> Chimie</h1>
+    <p>Cours, quiz chronométrés, exercices corrigés et entraînement intensif pour le Brevet National de Mauritanie</p>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-n">105</div><div class="stat-l">Questions</div></div>
+      <div class="stat"><div class="stat-n">3</div><div class="stat-l">Brevets</div></div>
+      <div class="stat"><div class="stat-n">2min</div><div class="stat-l">Par question</div></div>
+      <div class="stat"><div class="stat-n">4</div><div class="stat-l">Thèmes</div></div>
+    </div>
+  </div>
+  <div class="modules">
+    <div class="module-card" onclick="showPage('regles')">
+      <div class="module-count">4 thèmes</div>
+      <div class="module-icon">📐</div>
+      <div class="module-title">Règles & Formules</div>
+      <div class="module-desc">Toutes les formules essentielles : électricité, forces, oxydation, pH. Organisées par thème avec exemples.</div>
+    </div>
+    <div class="module-card" onclick="showPage('quiz')">
+      <div class="module-count">105 questions</div>
+      <div class="module-icon">🎯</div>
+      <div class="module-title">Quiz Chronométré</div>
+      <div class="module-desc">QCM avec 2 minutes par question, score en temps réel, feedback immédiat. Mode examen officiel.</div>
+    </div>
+    <div class="module-card orange" onclick="showPage('exercices')">
+      <div class="module-count">3 brevets</div>
+      <div class="module-icon">📝</div>
+      <div class="module-title">Exercices Corrigés</div>
+      <div class="module-desc">Brevet 2022, 2023 et 2024 entièrement corrigés avec démarche détaillée et calculs expliqués.</div>
+    </div>
+    <div class="module-card" onclick="showPage('entrainement')">
+      <div class="module-count">3 modes</div>
+      <div class="module-icon">⚡</div>
+      <div class="module-title">Entraînement</div>
+      <div class="module-desc">Flashcards, QCM thématique et mode révision express. Choisissez votre thème et renforcez les notions clés.</div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE REGLES -->
+<div id="page-regles" class="page">
+  <div class="section-title">📐 Règles & Formules</div>
+  <div class="content-area">
+
+    <!-- ELECTRICITE -->
+    <div class="rule-card">
+      <div class="rule-header" onclick="toggleRule(this)">
+        <span>⚡</span>
+        <h3>ÉLECTRICITÉ — Lois et Puissance</h3>
+        <span class="toggle">▼</span>
+      </div>
+      <div class="rule-body open">
+        <p><strong>Loi d'Ohm :</strong> La tension aux bornes d'un conducteur est proportionnelle à l'intensité.</p>
+        <div class="formula-box">U = R × I &nbsp;&nbsp;&nbsp; (U en Volt, R en Ohm, I en Ampère)</div>
+        <p><strong>Puissance électrique :</strong></p>
+        <div class="formula-box">P = U × I &nbsp;&nbsp;&nbsp; (P en Watt)</div>
+        <p><strong>Énergie électrique :</strong></p>
+        <div class="formula-box">E = P × t &nbsp;&nbsp;&nbsp; (E en Joule, t en secondes)</div>
+        <div class="formula-box">E = P × t &nbsp;&nbsp;&nbsp; (E en kWh, P en kW, t en heures)</div>
+        <p><strong>Conversion :</strong></p>
+        <div class="formula-box">1 kWh = 3 600 000 J &nbsp;&nbsp;&nbsp; / &nbsp;&nbsp;&nbsp; 1 kW = 1000 W</div>
+        <div class="example-box">
+          <div class="ex-label">EXEMPLE BREVET</div>
+          Une lampe (220V ; 2,5A) → P = 220 × 2,5 = <strong>550 W</strong><br>
+          Résistance : R = U/I = 220/2,5 = <strong>88 Ω</strong>
+        </div>
+        <p style="margin-top:.8rem"><strong>Puissance maximale :</strong> P<sub>max</sub> = U × I<sub>max</sub></p>
+        <p>Si plusieurs appareils fonctionnent simultanément : P<sub>totale</sub> = P₁ + P₂ + P₃ + ...</p>
+        <p>Le disjoncteur coupe si I<sub>totale</sub> = P<sub>totale</sub>/U > I<sub>max</sub></p>
+      </div>
+    </div>
+
+    <!-- FORCES -->
+    <div class="rule-card">
+      <div class="rule-header" onclick="toggleRule(this)">
+        <span>🎯</span>
+        <h3>FORCES — Équilibre et Poids</h3>
+        <span class="toggle">▼</span>
+      </div>
+      <div class="rule-body">
+        <p><strong>Poids d'un objet :</strong></p>
+        <div class="formula-box">P = m × g &nbsp;&nbsp;&nbsp; (P en Newton, m en kg, g = 10 N/kg ou 9,8 N/kg)</div>
+        <p><strong>Condition d'équilibre :</strong> Un objet est en équilibre si la somme vectorielle des forces est nulle.</p>
+        <div class="formula-box">ΣF⃗ = 0⃗ &nbsp;&nbsp;&nbsp; → &nbsp;&nbsp;&nbsp; F⃗₁ + F⃗₂ + ... = 0⃗</div>
+        <p><strong>Forces sur un solide suspendu à un fil :</strong></p>
+        <ul>
+          <li>Poids P⃗ (vers le bas, point d'application = centre de gravité G)</li>
+          <li>Tension du fil T⃗ (vers le haut, le long du fil)</li>
+          <li>À l'équilibre : T = P (même valeur, directions opposées)</li>
+        </ul>
+        <p style="margin-top:.7rem"><strong>Types de forces :</strong></p>
+        <ul>
+          <li><strong>Force à distance</strong> : s'exerce sans contact (poids, force magnétique)</li>
+          <li><strong>Force de contact</strong> : nécessite un contact physique (tension du fil, réaction d'appui)</li>
+        </ul>
+        <p style="margin-top:.7rem"><strong>Représentation vectorielle :</strong> On choisit une échelle (ex: 1 cm → 1 N), la flèche a une longueur proportionnelle et pointe dans le sens de la force.</p>
+        <div class="example-box">
+          <div class="ex-label">EXEMPLE BREVET 2022</div>
+          Solide de 200 g suspendu à un fil, g=10 N/kg<br>
+          P = 0,200 × 10 = <strong>2 N</strong> vers le bas<br>
+          T = <strong>2 N</strong> vers le haut (équilibre)
+        </div>
+      </div>
+    </div>
+
+    <!-- OXYDATION -->
+    <div class="rule-card">
+      <div class="rule-header" onclick="toggleRule(this)">
+        <span>🔥</span>
+        <h3>OXYDATION — Réactions chimiques</h3>
+        <span class="toggle">▼</span>
+      </div>
+      <div class="rule-body">
+        <p><strong>Oxydation :</strong> Réaction d'un corps avec le dioxygène (O₂).</p>
+        <p><strong>Réaction de combustion lente :</strong> La rouille du fer (corrosion).</p>
+        <div class="formula-box">4 Fe + 3 O₂ → 2 Fe₂O₃ (oxyde de fer = rouille)</div>
+        <p><strong>Combustion de l'aluminium :</strong></p>
+        <div class="formula-box">4 Al + 3 O₂ → 2 Al₂O₃</div>
+        <p><strong>Combustion du carbone :</strong></p>
+        <div class="formula-box">C + O₂ → CO₂</div>
+        <p style="margin-top:.7rem"><strong>Pour équilibrer une équation :</strong></p>
+        <ul>
+          <li>On place des coefficients stœchiométriques devant les formules</li>
+          <li>Le nombre d'atomes de chaque élément doit être égal des deux côtés</li>
+          <li>On ne change jamais les indices des formules chimiques</li>
+        </ul>
+        <p style="margin-top:.7rem"><strong>Réactifs vs Produits :</strong> Les réactifs sont à gauche de la flèche, les produits à droite.</p>
+        <div class="example-box">
+          <div class="ex-label">VOCABULAIRE IMPORTANT</div>
+          • <strong>Oxydant</strong> : le dioxygène O₂<br>
+          • <strong>Réducteur</strong> : le métal (Fe, Al, C...)<br>
+          • <strong>Oxyde</strong> : produit de la réaction (Fe₂O₃, Al₂O₃, CO₂)
+        </div>
+      </div>
+    </div>
+
+    <!-- PH -->
+    <div class="rule-card">
+      <div class="rule-header" onclick="toggleRule(this)">
+        <span>🧪</span>
+        <h3>pH — Solutions acides et basiques</h3>
+        <span class="toggle">▼</span>
+      </div>
+      <div class="rule-body">
+        <p><strong>Le pH</strong> est un nombre sans unité compris entre 0 et 14 qui permet de caractériser le caractère acide ou basique d'une solution aqueuse.</p>
+        <div class="formula-box">pH &lt; 7 → Solution ACIDE &nbsp;|&nbsp; pH = 7 → Solution NEUTRE &nbsp;|&nbsp; pH &gt; 7 → Solution BASIQUE</div>
+        <p><strong>Mesure du pH :</strong></p>
+        <ul>
+          <li><strong>Papier pH</strong> : mesure approximative (compare la couleur à un nuancier)</li>
+          <li><strong>pH-mètre</strong> : mesure précise (valeur exacte avec décimales)</li>
+          <li><strong>Indicateur coloré</strong> : donne une indication par la couleur</li>
+        </ul>
+        <p style="margin-top:.7rem"><strong>Dilution :</strong></p>
+        <ul>
+          <li>Diluer une solution acide → son pH <strong>augmente</strong> (se rapproche de 7)</li>
+          <li>Diluer une solution basique → son pH <strong>diminue</strong> (se rapproche de 7)</li>
+        </ul>
+        <p style="margin-top:.7rem"><strong>Concentration massique :</strong></p>
+        <div class="formula-box">Cm = m/V &nbsp;&nbsp;&nbsp; (m en g, V en L, Cm en g/L)</div>
+        <div class="example-box">
+          <div class="ex-label">EXEMPLES DU BREVET</div>
+          Acide nitrique : pH=5 (acide) &nbsp;|&nbsp; Eau salée : pH=7 (neutre)<br>
+          Eau de Javel : pH=12 (basique) &nbsp;|&nbsp; Acide chlorhydrique : pH=2 (très acide)
+        </div>
+        <p style="margin-top:.7rem"><strong>Classement de la plus basique à la plus acide :</strong><br>
+        pH le plus grand = le plus basique → pH le plus petit = le plus acide</p>
+      </div>
+    </div>
+
+    <!-- ENERGIE -->
+    <div class="rule-card">
+      <div class="rule-header" onclick="toggleRule(this)">
+        <span>💡</span>
+        <h3>GRANDEURS PHYSIQUES — Tableau des unités SI</h3>
+        <span class="toggle">▼</span>
+      </div>
+      <div class="rule-body">
+        <p>Tableau des grandeurs et unités du système international (SI) :</p>
+        <div style="overflow-x:auto;margin:.7rem 0">
+          <table style="width:100%;border-collapse:collapse;font-size:.83rem">
+            <tr style="background:var(--cyan-dim);border-bottom:1px solid var(--cyan-border)">
+              <th style="padding:.5rem .7rem;text-align:left;color:var(--cyan)">Symbole</th>
+              <th style="padding:.5rem .7rem;text-align:left;color:var(--cyan)">Grandeur physique</th>
+              <th style="padding:.5rem .7rem;text-align:left;color:var(--cyan)">Unité SI</th>
+            </tr>
+            <tr style="border-bottom:1px solid var(--bg4)"><td style="padding:.4rem .7rem">I</td><td>Intensité du courant</td><td>Ampère (A)</td></tr>
+            <tr style="border-bottom:1px solid var(--bg4)"><td style="padding:.4rem .7rem">E</td><td>La masse</td><td>Ohm (Ω) — *livre = kg*</td></tr>
+            <tr style="border-bottom:1px solid var(--bg4)"><td style="padding:.4rem .7rem">R</td><td>L'intensité du poids</td><td>Joule (J)</td></tr>
+            <tr style="border-bottom:1px solid var(--bg4)"><td style="padding:.4rem .7rem">P</td><td>La résistance électrique</td><td>Kilogramme (kg)</td></tr>
+            <tr style="border-bottom:1px solid var(--bg4)"><td style="padding:.4rem .7rem">m</td><td>L'énergie électrique</td><td>Newton (N)</td></tr>
+          </table>
+        </div>
+        <p><em>Note : Ce tableau est tel qu'il apparaît dans le Brevet 2022. Dans ce tableau, les colonnes sont mélangées intentionnellement — c'est un exercice de correspondance.</em></p>
+        <div class="formula-box">Grandeurs clés : U (Volt V) / I (Ampère A) / R (Ohm Ω) / P (Watt W) / E (Joule J ou kWh)</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- PAGE QUIZ -->
+<div id="page-quiz" class="page">
+  <div id="quiz-start" style="padding:2rem;max-width:700px;margin:0 auto;text-align:center">
+    <div style="font-family:'Orbitron',monospace;font-size:.85rem;color:var(--cyan);letter-spacing:.1em;margin-bottom:1rem">MODE QUIZ CHRONOMÉTRÉ</div>
+    <h2 style="font-size:1.5rem;margin-bottom:.5rem">105 Questions · 2 min chacune</h2>
+    <p style="color:var(--text-dim);margin-bottom:1.5rem">Questions de physique-chimie niveau Brevet National. Choisissez le nombre de questions.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:.7rem;justify-content:center;margin-bottom:1.5rem">
+      <button class="btn btn-outline" onclick="startQuiz(10)">10 questions</button>
+      <button class="btn btn-outline" onclick="startQuiz(20)">20 questions</button>
+      <button class="btn btn-outline" onclick="startQuiz(50)">50 questions</button>
+      <button class="btn btn-cyan" onclick="startQuiz(105)">🎯 105 complètes</button>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin-bottom:1.5rem">
+      <span style="font-size:.8rem;color:var(--text-dim)">Thème :</span>
+      <button class="theme-btn active" onclick="selectTheme('all',this)">Tout</button>
+      <button class="theme-btn" onclick="selectTheme('electricite',this)">⚡ Électricité</button>
+      <button class="theme-btn" onclick="selectTheme('forces',this)">🎯 Forces</button>
+      <button class="theme-btn" onclick="selectTheme('oxydation',this)">🔥 Oxydation</button>
+      <button class="theme-btn" onclick="selectTheme('ph',this)">🧪 pH</button>
+    </div>
+    <button class="btn btn-orange" onclick="startQuiz(20)" style="font-size:1rem;padding:12px 30px">▶ Commencer</button>
+  </div>
+  <div id="quiz-play" class="quiz-container" style="display:none">
+    <div class="quiz-header">
+      <div>
+        <div class="q-label" id="q-label">Question 1/20</div>
+        <div class="q-score" id="q-score">Score: 0</div>
+      </div>
+      <div class="timer-ring" id="timer-ring">
+        <svg width="60" height="60" viewBox="0 0 60 60">
+          <circle cx="30" cy="30" r="26" fill="none" stroke="rgba(0,212,255,0.15)" stroke-width="4"/>
+          <circle id="timer-circle" cx="30" cy="30" r="26" fill="none" stroke="#00D4FF" stroke-width="4"
+            stroke-dasharray="163.4" stroke-dashoffset="0" stroke-linecap="round"/>
+        </svg>
+        <div class="timer-text" id="timer-text">2:00</div>
+      </div>
+    </div>
+    <div class="quiz-progress-bar"><div class="quiz-progress-fill" id="progress-fill" style="width:0%"></div></div>
+    <div id="question-area"></div>
+    <div class="quiz-nav">
+      <button class="btn btn-outline" onclick="skipQuestion()">Passer →</button>
+      <button class="btn btn-cyan" id="next-btn" onclick="nextQuestion()" style="display:none">Suivant →</button>
+    </div>
+  </div>
+  <div id="quiz-result" style="display:none"></div>
+</div>
+
+<!-- PAGE EXERCICES -->
+<div id="page-exercices" class="page">
+  <div class="section-title">📝 Exercices Corrigés — Brevets 2022 · 2023 · 2024</div>
+  <div class="content-area">
+
+    <!-- BREVET 2022 -->
+    <div style="font-family:'Orbitron',monospace;font-size:.75rem;color:var(--orange);letter-spacing:.15em;margin:1.2rem 0 .5rem">▸ BREVET 2022</div>
+
+    <div class="ex-card">
+      <div class="ex-head" onclick="toggleEx(this)">
+        <div class="ex-title">EXERCICE 1 — Oxydation de l'aluminium</div>
+        <div class="ex-year">2022 · 7pts</div>
+      </div>
+      <div class="ex-body">
+        <div class="step">
+          <div class="step-q">1.1 — Remplacer les pointillés : lorsqu'un objet fabriqué en aluminium est exposé à l'air libre, il subit une réaction chimique appelée <em>oxydation</em>, qui entraîne la formation d'une couche d'<em>oxyde</em> de couleur <em>grise</em>.</div>
+          <div class="step-a">L'aluminium réagit avec le dioxygène de l'air → formation d'oxyde d'aluminium (Al₂O₃), couche protectrice grise.</div>
+        </div>
+        <div class="step">
+          <div class="step-q">1.2 — Équation de cette réaction chimique :</div>
+          <div class="step-a"><span class="formula">4 Al + 3 O₂ → 2 Al₂O₃</span><br>
+          Vérification : gauche = 4 Al + 6 O, droite = 4 Al + 6 O ✓</div>
+        </div>
+        <div class="step">
+          <div class="step-q">1.3 — Équilibrer : Al + O₂ → Al₂O₃</div>
+          <div class="step-a">On pose les coefficients : <span class="formula">4 Al + 3 O₂ → 2 Al₂O₃</span><br>
+          Méthode : 2 Al₂O₃ contient 4 Al → mettre 4 Al à gauche. 2 Al₂O₃ contient 6 O → 3 O₂ à gauche.</div>
+        </div>
+        <div class="step">
+          <div class="step-q">1.4 — L'oxydation de l'objet va-t-elle continuer jusqu'à la destruction totale ?</div>
+          <div class="step-a"><strong>Non.</strong> La couche d'Al₂O₃ qui se forme est protectrice : elle empêche l'oxygène d'atteindre l'aluminium en dessous. La réaction s'arrête donc d'elle-même. Contrairement au fer qui forme une rouille poreuse (Fe₂O₃) qui laisse passer l'O₂ et continue à corroder.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ex-card">
+      <div class="ex-head" onclick="toggleEx(this)">
+        <div class="ex-title">EXERCICE 1 — Vrai ou Faux (pH)</div>
+        <div class="ex-year">2022 · 7pts</div>
+      </div>
+      <div class="ex-body">
+        <div class="step">
+          <div class="step-q">2.1 — Le jus de citron a un pH de 2. C'est une base.</div>
+          <div class="step-a"><strong>FAUX.</strong> pH = 2 &lt; 7 → solution ACIDE, pas une base.</div>
+        </div>
+        <div class="step">
+          <div class="step-q">2.2 — Lorsqu'on dilue une solution acide, son pH augmente.</div>
+          <div class="step-a"><strong>VRAI.</strong> La dilution fait augmenter le pH d'une solution acide (se rapproche de 7).</div>
+        </div>
+        <div class="step">
+          <div class="step-q">2.3 — Lorsqu'on dilue une solution basique, son pH diminue.</div>
+          <div class="step-a"><strong>VRAI.</strong> La dilution fait diminuer le pH d'une solution basique (se rapproche de 7).</div>
+        </div>
+        <div class="step">
+          <div class="step-q">2.4 — Plus le pH d'une solution basique est fort, son pH diminue.</div>
+          <div class="step-a"><strong>FAUX.</strong> Plus une solution est basique, plus son pH est élevé (proche de 14).</div>
+        </div>
+        <div class="step">
+          <div class="step-q">2.5 — La dilution d'une solution basique est faible, plus la solution est acide.</div>
+          <div class="step-a"><strong>FAUX.</strong> Une faible dilution d'une solution basique reste basique (pH &gt; 7).</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ex-card">
+      <div class="ex-head" onclick="toggleEx(this)">
+        <div class="ex-title">EXERCICE 2 — Forces sur un solide suspendu</div>
+        <div class="ex-year">2022 · 6pts</div>
+      </div>
+      <div class="ex-body">
+        <div class="step">
+          <div class="step-q">1.1 — Nommer la force exercée par le fil sur le solide. S'agit-il d'une force de contact ou à distance ?</div>
+          <div class="step-a">C'est la <strong>tension du fil</strong> (T⃗). C'est une <strong>force de contact</strong> (le fil touche le solide).</div>
+        </div>
+        <div class="step">
+          <div class="step-q">1.2 — Caractéristiques du poids. AN : g = 10 N/kg</div>
+          <div class="step-a">P = m × g = 0,200 kg × 10 N/kg = <span class="formula">P = 2 N</span><br>
+          Direction : verticale | Sens : vers le bas | Point d'application : centre de gravité G</div>
+        </div>
+        <div class="step">
+          <div class="step-q">2.1 — Condition d'équilibre :</div>
+          <div class="step-a"><span class="formula">T⃗ + P⃗ = 0⃗</span> ce qui signifie que T = P = 2 N</div>
+        </div>
+        <div class="step">
+          <div class="step-q">2.2 — Valeur de la force exercée par le fil :</div>
+          <div class="step-a">D'après la condition d'équilibre : <span class="formula">T = P = 2 N</span></div>
+        </div>
+        <div class="step orange">
+          <div class="step-q">2.3 — Représentation à l'échelle (1 cm → 1 N) :</div>
+          <div class="step-a">P⃗ : flèche de 2 cm vers le bas depuis G<br>T⃗ : flèche de 2 cm vers le haut depuis le point d'attache du fil<br>Ces deux forces sont colinéaires, de même intensité, de sens opposés.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ex-card">
+      <div class="ex-head" onclick="toggleEx(this)">
+        <div class="ex-title">EXERCICE 3 — Installation électrique d'immeuble</div>
+        <div class="ex-year">2022 · 7pts</div>
+      </div>
+      <div class="ex-body">
+        <div style="background:var(--bg3);border:1px solid var(--border);border-radius:6px;padding:.7rem;margin-bottom:.8rem;font-size:.83rem">
+          Données : U=220V, I<sub>max</sub>=10A, chauffe-eau P₁=2kW, fer à repasser P₂=800W, lampe (220V ; 2,5A)
+        </div>
+        <div class="step">
+          <div class="step-q">1 — Puissance maximale autorisée :</div>
+          <div class="step-a"><span class="formula">P<sub>max</sub> = U × I<sub>max</sub> = 220 × 10 = 2200 W = 2,2 kW</span></div>
+        </div>
+        <div class="step">
+          <div class="step-q">2.1 — Signification de (220V ; 2,5A) :</div>
+          <div class="step-a">La lampe est conçue pour fonctionner sous une tension de <strong>220 V</strong> et absorbe un courant d'intensité <strong>2,5 A</strong> en fonctionnement normal.</div>
+        </div>
+        <div class="step">
+          <div class="step-q">2.2 — Puissance de la lampe :</div>
+          <div class="step-a"><span class="formula">P<sub>lampe</sub> = U × I = 220 × 2,5 = 550 W</span></div>
+        </div>
+        <div class="step">
+          <div class="step-q">2.3 — Puissance totale si tous les appareils fonctionnent :</div>
+          <div class="step-a"><span class="formula">P<sub>tot</sub> = 2000 + 800 + 550 = 3350 W</span></div>
+        </div>
+        <div class="step orange">
+          <div class="step-q">2.4 — Pourquoi le courant se coupe ?</div>
+          <div class="step-a">I<sub>tot</sub> = P<sub>tot</sub>/U = 3350/220 ≈ <strong>15,2 A</strong><br>
+          Or I<sub>max</sub> = 10 A. Donc I<sub>tot</sub> &gt; I<sub>max</sub> → <strong>le disjoncteur se déclenche</strong> pour protéger l'installation.</div>
+        </div>
+        <div class="step">
+          <div class="step-q">2.5 — Résistance de la lampe :</div>
+          <div class="step-a"><span class="formula">R = U/I = 220/2,5 = 88 Ω</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BREVET 2023 -->
+    <div style="font-family:'Orbitron',monospace;font-size:.75rem;color:var(--orange);letter-spacing:.15em;margin:1.2rem 0 .5rem">▸ BREVET 2023</div>
+
+    <div class="ex-card">
+      <div class="ex-head" onclick="toggleEx(this)">
+        <div class="ex-title">EXERCICE 1 — Équilibrage et Vrai/Faux</div>
+        <div class="ex-year">2023</div>
+      </div>
+      <div class="ex-body">
+        <div class="step">
+          <div class="step-q">①  O₃ + Fe → Fe₃O₄ — Équilibrer</div>
+          <div class="step-a"><span class="formula">4 Fe + 3 O₂ → 2 Fe₂O₃</span> (oxyde de fer III)<br>
+          Remarque : Fe₃O₄ est l'oxyde de fer mixte (magnétite) : <span class="formula">3 Fe + 2 O₂ → Fe₃O₄</span></div>
+        </div>
+        <div class="step">
+          <div class="step-q">② Al + O₂ → Al₂O₃</div>
+          <div class="step-a"><span class="formula">4 Al + 3 O₂ → 2 Al₂O₃</span></div>
+        </div>
+        <div class="step">
+          <div class="step-q">③ C + O₂ → CO₂</div>
+          <div class="step-a"><span class="formula">C + O₂ → CO₂</span> (déjà équilibrée !)</div>
+        </div>
+        <div class="step">
+          <div class="step-q">Vrai ou Faux : P = I×U ; Cm = m×Vs ; g = m×xP ; E = P×t ; U = R×I ; 1kWh = 3600J</div>
+          <div class="step-a">
+            ✅ P = I×U (VRAI — puissance)<br>
+            ❌ Cm = m×Vs (FAUX — correct : Cm = m/V)<br>
+            ❌ g = m×xP (FAUX — correct : P = m×g)<br>
+            ✅ E = P×t (VRAI — énergie)<br>
+            ✅ U = R×I (VRAI — loi d'Ohm)<br>
+            ❌ 1kWh = 3600J (FAUX — correct : 1kWh = 3 600 000 J)
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ex-card">
+      <div class="ex-head" onclick="toggleEx(this)">
+        <div class="ex-title">EXERCICE 1 — pH et solutions</div>
+        <div class="ex-year">2023</div>
+      </div>
+      <div class="ex-body">
+        <div class="step">
+          <div class="step-q">3.2.1 — Classer de la plus basique à la plus acide : HNO₃ pH=5, Eau salée pH=7, Eau de Javel pH=12, Eau du robinet pH=7,4, Acide chlorhydrique pH=2</div>
+          <div class="step-a">Ordre du plus basique au plus acide (pH décroissant) :<br>
+          <strong>Eau de Javel (12) → Eau du robinet (7,4) → Eau salée (7) → Acide nitrique (5) → Acide chlorhydrique (2)</strong></div>
+        </div>
+        <div class="step">
+          <div class="step-q">3.2.2 — On ajoute 40 mL d'eau pure à 60 mL de HNO₃. Quel est le nom de cette opération ? Influence sur le pH ?</div>
+          <div class="step-a">C'est une <strong>dilution</strong>.<br>
+          Influence : le pH de la solution d'acide nitrique <strong>augmente</strong> (se rapproche de 7) car on diminue la concentration en ions acides.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ex-card">
+      <div class="ex-head" onclick="toggleEx(this)">
+        <div class="ex-title">EXERCICE 2 — Forces mécaniques</div>
+        <div class="ex-year">2023</div>
+      </div>
+      <div class="ex-body">
+        <div class="step">
+          <div class="step-q">1 — Compléter : L'action mécanique est une cause capable de <em>déformer</em> ou de <em>modifier</em> le mouvement d'un objet...</div>
+          <div class="step-a">On représente la <strong>force</strong> par une droite, son <strong>sens</strong> par une flèche et son <strong>intensité</strong> par une longueur. Le <strong>dynamomètre</strong> est l'appareil qui mesure l'intensité d'une force.</div>
+        </div>
+        <div class="step">
+          <div class="step-q">2 — Solide m=200g suspendu. Forces exercées ?</div>
+          <div class="step-a">• Poids P⃗ (force à distance) : vertical, vers le bas<br>• Tension T⃗ (force de contact) : vertical, vers le haut le long du fil</div>
+        </div>
+        <div class="step">
+          <div class="step-q">2.3 — Condition d'équilibre</div>
+          <div class="step-a"><span class="formula">T⃗ + P⃗ = 0⃗</span></div>
+        </div>
+        <div class="step">
+          <div class="step-q">2.4 — Valeur du poids et tension. g=10N/kg</div>
+          <div class="step-a">P = m × g = 0,200 × 10 = <span class="formula">2 N</span><br>T = P = <span class="formula">2 N</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ex-card">
+      <div class="ex-head" onclick="toggleEx(this)">
+        <div class="ex-title">EXERCICE 3 — Immeuble : chauffe-eau, ampoules, fer</div>
+        <div class="ex-year">2023</div>
+      </div>
+      <div class="ex-body">
+        <div style="background:var(--bg3);border:1px solid var(--border);border-radius:6px;padding:.7rem;margin-bottom:.8rem;font-size:.83rem">
+          Chauffe-eau (220V;1000W), ampoules (220V;60W), fer à repasser (220V;1500W), P<sub>max</sub>=3000W
+        </div>
+        <div class="step">
+          <div class="step-q">1 — Signification de (220V ; 1000W) pour le chauffe-eau</div>
+          <div class="step-a">Le chauffe-eau est conçu pour une tension de <strong>220 V</strong> et consomme une puissance de <strong>1000 W</strong> = 1 kW en fonctionnement normal.</div>
+        </div>
+        <div class="step">
+          <div class="step-q">2 — Intensité et résistance du chauffe-eau</div>
+          <div class="step-a">I = P/U = 1000/220 ≈ <span class="formula">4,55 A</span><br>R = U/I = 220/4,55 ≈ <span class="formula">48,4 Ω</span><br>(ou R = U²/P = 220²/1000 = 48,4 Ω)</div>
+        </div>
+        <div class="step">
+          <div class="step-q">3 — Énergie consommée par le fer en 20 min (en kWh)</div>
+          <div class="step-a">t = 20 min = 20/60 h = 1/3 h<br>E = P × t = 1500 × (1/3) = <span class="formula">500 Wh = 0,5 kWh</span></div>
+        </div>
+        <div class="step orange">
+          <div class="step-q">4 — Nombre maximal d'ampoules avec chauffe-eau + fer (P<sub>max</sub>=3000W)</div>
+          <div class="step-a">P déjà utilisée = 1000 + 1500 = 2500 W<br>P restante = 3000 - 2500 = 500 W<br>Nombre d'ampoules = 500/60 = 8,33 → <span class="formula">8 ampoules maximum</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BREVET 2024 -->
+    <div style="font-family:'Orbitron',monospace;font-size:.75rem;color:var(--orange);letter-spacing:.15em;margin:1.2rem 0 .5rem">▸ BREVET NATIONAL 2024</div>
+
+    <div class="ex-card">
+      <div class="ex-head" onclick="toggleEx(this)">
+        <div class="ex-title">EXERCICE 1 — QCM et pH (6,5pts)</div>
+        <div class="ex-year">2024</div>
+      </div>
+      <div class="ex-body">
+        <div class="step">
+          <div class="step-q">1 — Lorsqu'on dilue une solution acide son pH : (A) diminue, (B) augmente, (C) reste le même</div>
+          <div class="step-a"><strong>Réponse B : augmente</strong> (se rapproche de 7)</div>
+        </div>
+        <div class="step">
+          <div class="step-q">2 — Un soluté est : (A) le volume d'eau dans lequel on dissout, (B) la substance à dissoudre dans l'eau, (C) la solution</div>
+          <div class="step-a"><strong>Réponse B :</strong> le soluté est la substance qu'on dissout dans le solvant (ici l'eau).</div>
+        </div>
+        <div class="step">
+          <div class="step-q">3 — On mesure la valeur exacte du pH à l'aide de : (A) un indicateur coloré, (B) un pH-mètre, (C) du papier pH</div>
+          <div class="step-a"><strong>Réponse B : pH-mètre</strong> → mesure précise avec décimales.</div>
+        </div>
+        <div class="step">
+          <div class="step-q">4 — L'aluminium est un métal qui ne résiste pas à la rouille dans l'air / qui résiste / qui est liquide</div>
+          <div class="step-a"><strong>Réponse B :</strong> L'aluminium résiste à la rouille dans l'air grâce à sa couche d'oxyde protectrice.</div>
+        </div>
+        <div class="step">
+          <div class="step-q">5 — La concentration massique est : Cm=n/V | Cm=m/V | Cm=m/V</div>
+          <div class="step-a"><strong>Réponse B et C :</strong> <span class="formula">Cm = m/V</span> (m en g, V en L, Cm en g/L)</div>
+        </div>
+        <div class="step">
+          <div class="step-q">6 — La formule de l'alumine est : Al₂O₃ / AlO / Al₂O₄</div>
+          <div class="step-a"><strong>Réponse A : Al₂O₃</strong> — c'est l'oxyde d'aluminium (alumine).</div>
+        </div>
+        <div class="step">
+          <div class="step-q">2.1 — pH d'une solution d'hydroxyde de sodium (soude diluée). Acide ou basique ?</div>
+          <div class="step-a">L'hydroxyde de sodium (NaOH) est une base forte → solution <strong>basique</strong> → pH &gt; 7.</div>
+        </div>
+        <div class="step">
+          <div class="step-q">2.2 — Parmi 3 ou 7 ou 12, laquelle peut être trouvée ?</div>
+          <div class="step-a"><strong>12</strong> — car NaOH donne une solution très basique (pH entre 12 et 14 même dilué).</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ex-card">
+      <div class="ex-head" onclick="toggleEx(this)">
+        <div class="ex-title">EXERCICE 2 — Balle de foot : forces (6pts)</div>
+        <div class="ex-year">2024</div>
+      </div>
+      <div class="ex-body">
+        <div class="step">
+          <div class="step-q">1 — Bilan des forces sur la balle à l'équilibre</div>
+          <div class="step-a">• <strong>Poids P⃗</strong> : force à distance, verticale, vers le bas, appliquée au centre de la balle<br>
+          • <strong>Réaction de la pelouse R⃗</strong> : force de contact, verticale, vers le haut, appliquée au point de contact balle-sol</div>
+        </div>
+        <div class="step">
+          <div class="step-q">2 — Droite d'action et point d'application du poids. m=? g=9,8N/kg, P=4,41N</div>
+          <div class="step-a">P = m × g → m = P/g = 4,41/9,8 = <span class="formula">0,45 kg = 450 g</span><br>
+          Droite d'action : verticale passant par le centre O de la balle</div>
+        </div>
+        <div class="step orange">
+          <div class="step-q">3 — Caractéristiques de la force de la pelouse. Échelle 1cm→4,41N</div>
+          <div class="step-a">À l'équilibre : R⃗ + P⃗ = 0⃗ → R = P = <span class="formula">4,41 N</span><br>
+          Direction : verticale | Sens : vers le haut | Point d'application : contact balle-sol<br>
+          Représentation : flèche de <strong>1 cm</strong> vers le haut (1cm = 4,41N)</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ex-card">
+      <div class="ex-head" onclick="toggleEx(this)">
+        <div class="ex-title">EXERCICE 3 — Circuit électrique avec conducteur et lampe (7,5pts)</div>
+        <div class="ex-year">2024</div>
+      </div>
+      <div class="ex-body">
+        <div style="background:var(--bg3);border:1px solid var(--border);border-radius:6px;padding:.7rem;margin-bottom:.8rem;font-size:.83rem">
+          Conducteur : I=40mA, P=0,24W | Lampe : U=6V, I=1A, durée=120min
+        </div>
+        <div class="step">
+          <div class="step-q">1.1 — Résistance R du conducteur</div>
+          <div class="step-a">R = P/I² = 0,24/(0,04)² = 0,24/0,0016 = <span class="formula">150 Ω</span><br>
+          (ou : U=P/I=0,24/0,04=6V → R=U/I=6/0,04=150Ω)</div>
+        </div>
+        <div class="step">
+          <div class="step-q">1.2 — Tension du voltmètre</div>
+          <div class="step-a">U = P/I = 0,24/0,04 = <span class="formula">6 V</span></div>
+        </div>
+        <div class="step">
+          <div class="step-q">2.1 — Puissance de la lampe en Watt</div>
+          <div class="step-a">P = U × I = 6 × 1 = <span class="formula">6 W</span></div>
+        </div>
+        <div class="step">
+          <div class="step-q">2.2 — Caractéristiques nominales de la lampe</div>
+          <div class="step-a">Tension nominale : <strong>6 V</strong> | Intensité nominale : <strong>1 A</strong> | Puissance nominale : <strong>6 W</strong></div>
+        </div>
+        <div class="step">
+          <div class="step-q">2.3 — Énergie consommée en 120 minutes</div>
+          <div class="step-a">t = 120 min = 2 h<br>E = P × t = 6 × 2 = <span class="formula">12 Wh = 0,012 kWh</span><br>En Joules : E = 6 × (120×60) = 43 200 J</div>
+        </div>
+        <div class="step orange">
+          <div class="step-q">2.4 — La lampe transforme 98% en chaleur. Résistance thermique r (E₀=rI²t)</div>
+          <div class="step-a">Énergie thermique = 0,98 × 43200 = 42336 J<br>42336 = r × 1² × 7200 → r = 42336/7200 = <span class="formula">r ≈ 5,88 Ω</span></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- PAGE ENTRAINEMENT -->
+<div id="page-entrainement" class="page">
+  <div id="train-menu">
+    <div class="section-title">⚡ Entraînement Intensif</div>
+    <div class="train-grid">
+      <div class="train-card" onclick="startFlashcards()">
+        <div class="train-icon">🃏</div>
+        <div class="train-title">Flashcards</div>
+        <div class="train-desc">Mémorisez les formules clés avec des cartes recto/verso. Cliquez pour retourner.</div>
+        <div class="train-badge">40 cartes</div>
+      </div>
+      <div class="train-card" onclick="startQCMRapide()">
+        <div class="train-icon">⚡</div>
+        <div class="train-title">QCM Express</div>
+        <div class="train-desc">10 questions rapides sur un thème au choix. Pas de chrono — focus sur la compréhension.</div>
+        <div class="train-badge">Par thème</div>
+      </div>
+      <div class="train-card" onclick="startRevision()">
+        <div class="train-icon">📖</div>
+        <div class="train-title">Révision Express</div>
+        <div class="train-desc">Points clés à retenir pour le jour du Brevet. Les erreurs les plus fréquentes.</div>
+        <div class="train-badge">Essentiels</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FLASHCARDS -->
+  <div id="train-flashcards" style="display:none">
+    <div class="flashcard-wrap">
+      <button class="back-btn" onclick="showTrainMenu()">← Menu</button>
+      <div style="font-family:'Orbitron',monospace;font-size:.8rem;color:var(--green);text-align:center;margin-bottom:.8rem">🃏 FLASHCARDS — Cliquez pour retourner</div>
+      <div class="flashcard" id="flashcard" onclick="flipCard()">
+        <div class="fc-hint">Cliquez pour voir la réponse</div>
+        <div class="fc-theme" id="fc-theme"></div>
+        <div class="fc-front" id="fc-front"></div>
+        <div class="fc-back" id="fc-back"></div>
+      </div>
+      <div class="fc-nav">
+        <button class="btn btn-outline" onclick="fcPrev()">← Préc</button>
+        <div class="fc-counter" id="fc-counter">1 / 40</div>
+        <button class="btn btn-cyan" onclick="fcNext()">Suiv →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- REVISION EXPRESS -->
+  <div id="train-revision" style="display:none">
+    <div class="content-area">
+      <button class="back-btn" onclick="showTrainMenu()">← Menu</button>
+      <div style="font-family:'Orbitron',monospace;font-size:.85rem;color:var(--green);margin-bottom:1rem">📖 POINTS CLÉS POUR LE BREVET</div>
+      
+      <div class="rule-card">
+        <div class="rule-header" onclick="toggleRule(this)" style="background:rgba(255,68,102,.1);border-bottom:1px solid rgba(255,68,102,.3)">
+          <span>⚠️</span><h3 style="color:var(--red)">ERREURS LES PLUS FRÉQUENTES</h3><span class="toggle" style="color:var(--red)">▼</span>
+        </div>
+        <div class="rule-body open">
+          <ul style="color:var(--text)">
+            <li>❌ Oublier de convertir les grammes en <strong>kilogrammes</strong> pour P = m×g</li>
+            <li>❌ Confondre <strong>kWh et Joules</strong> : 1 kWh = 3 600 000 J ≠ 3600 J</li>
+            <li>❌ Dire que diluer un acide diminue son pH → <strong>NON, le pH augmente</strong></li>
+            <li>❌ Confondre <strong>soluté</strong> (substance dissoute) et <strong>solvant</strong> (le liquide)</li>
+            <li>❌ Croire que plus le pH est grand, plus c'est acide → <strong>NON, c'est l'inverse</strong></li>
+            <li>❌ Oublier les <strong>unités</strong> dans les calculs (pénalité au Brevet)</li>
+            <li>❌ Confondre force de contact et force à distance : le <strong>poids est toujours à distance</strong></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="rule-card">
+        <div class="rule-header" onclick="toggleRule(this)">
+          <span>✅</span><h3>FORMULES INCONTOURNABLES</h3><span class="toggle">▼</span>
+        </div>
+        <div class="rule-body">
+          <div class="formula-box">U = R × I &nbsp;&nbsp; P = U × I &nbsp;&nbsp; E = P × t</div>
+          <div class="formula-box">P = m × g &nbsp;&nbsp; (g = 10 N/kg sauf indication)</div>
+          <div class="formula-box">Cm = m / V &nbsp;&nbsp; (g/L)</div>
+          <div class="formula-box">Équilibre : ΣF⃗ = 0⃗ → T = P</div>
+          <div class="formula-box">pH &lt; 7 : acide &nbsp;|&nbsp; pH = 7 : neutre &nbsp;|&nbsp; pH &gt; 7 : basique</div>
+        </div>
+      </div>
+
+      <div class="rule-card">
+        <div class="rule-header" onclick="toggleRule(this)">
+          <span>🏆</span><h3>MÉTHODE POUR LES EXERCICES</h3><span class="toggle">▼</span>
+        </div>
+        <div class="rule-body">
+          <ul style="color:var(--text)">
+            <li><strong>1. Lire</strong> tout l'énoncé avant de commencer</li>
+            <li><strong>2. Données</strong> : noter toutes les valeurs données avec leurs unités</li>
+            <li><strong>3. Convertir</strong> : g → kg, min → h, mA → A</li>
+            <li><strong>4. Formule</strong> : écrire la formule littérale avant de calculer</li>
+            <li><strong>5. Application</strong> numérique avec les unités</li>
+            <li><strong>6. Résultat</strong> : encadrer avec l'unité</li>
+            <li><strong>7. Sens physique</strong> : vérifier si le résultat est cohérent</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── NAVIGATION ──
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  const tabs = ['accueil','regles','quiz','exercices','entrainement'];
+  const idx = tabs.indexOf(id);
+  if(idx >= 0) document.querySelectorAll('.nav-tab')[idx]?.classList.add('active');
+}
+
+// ── RULES TOGGLE ──
+function toggleRule(header) {
+  const body = header.nextElementSibling;
+  const toggle = header.querySelector('.toggle');
+  body.classList.toggle('open');
+  toggle.textContent = body.classList.contains('open') ? '▲' : '▼';
+}
+function toggleEx(header) {
+  const body = header.nextElementSibling;
+  body.classList.toggle('open');
+  header.querySelector('.ex-title').style.color = body.classList.contains('open') ? 'var(--orange)' : 'var(--cyan)';
+}
+
+// ── THEME SELECTOR ──
+let selectedTheme = 'all';
+let selectedCount = 20;
+function selectTheme(theme, btn) {
+  selectedTheme = theme;
+  document.querySelectorAll('.theme-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+// ── QUIZ DATA — 105 questions ──
+const ALL_QUESTIONS = [
+  // ELECTRICITÉ
+  {t:'⚡ Électricité',q:"Quelle est l'unité de la résistance électrique ?",o:["Ampère (A)","Volt (V)","Ohm (Ω)","Watt (W)"],a:2,th:'electricite'},
+  {t:'⚡ Électricité',q:"Un fer à repasser porte les indications (220V ; 1000W). Quelle est l'intensité du courant qui le traverse ?",o:["0,45 A","4,55 A","22 A","220 A"],a:1,th:'electricite'},
+  {t:'⚡ Électricité',q:"1 kWh est égal à combien de Joules ?",o:["3 600 J","36 000 J","360 000 J","3 600 000 J"],a:3,th:'electricite'},
+  {t:'⚡ Électricité',q:"La formule de la puissance électrique est :",o:["P = U/I","P = R × I","P = U × I","P = U × R"],a:2,th:'electricite'},
+  {t:'⚡ Électricité',q:"Un appareil de 2 kW fonctionne pendant 3 heures. Quelle énergie consomme-t-il ?",o:["6 J","6 kJ","6 Wh","6 kWh"],a:3,th:'electricite'},
+  {t:'⚡ Électricité',q:"La loi d'Ohm s'écrit :",o:["U = I/R","U = R + I","U = R × I","R = U + I"],a:2,th:'electricite'},
+  {t:'⚡ Électricité',q:"Un disjoncteur réglé sur 10A se déclenche quand :",o:["U > 220V","P > 10W","I > 10A","R > 10Ω"],a:2,th:'electricite'},
+  {t:'⚡ Électricité',q:"Une lampe (220V ; 60W). Quelle est sa résistance ?",o:["3,67 Ω","0,27 Ω","806,7 Ω","220 Ω"],a:2,th:'electricite'},
+  {t:'⚡ Électricité',q:"Quel appareil mesure l'intensité du courant ?",o:["Voltmètre","Ampèremètre","pH-mètre","Dynamomètre"],a:1,th:'electricite'},
+  {t:'⚡ Électricité',q:"Quel appareil mesure la tension électrique ?",o:["Ampèremètre","Thermomètre","Voltmètre","Ohmmètre"],a:2,th:'electricite'},
+  {t:'⚡ Électricité',q:"L'indication (220V ; 2,5A) sur une lampe signifie que la lampe fonctionne normalement sous :",o:["2,5 V et 220 A","220 V et 2,5 A","220 W et 2,5 J","220 Ω et 2,5 V"],a:1,th:'electricite'},
+  {t:'⚡ Électricité',q:"P_max d'une installation avec U=220V et I_max=15A est :",o:["14,67 W","235 W","3 300 W","3 300 kW"],a:2,th:'electricite'},
+  {t:'⚡ Électricité',q:"Quelle est l'unité de l'énergie dans le SI ?",o:["Watt","Joule","Volt","Ampère"],a:1,th:'electricite'},
+  {t:'⚡ Électricité',q:"Un chauffe-eau (220V ; 1000W) fonctionne 2h. Énergie consommée en kWh ?",o:["500 kWh","2 kWh","0,5 kWh","220 kWh"],a:1,th:'electricite'},
+  {t:'⚡ Électricité',q:"Si la puissance totale des appareils dépasse P_max du disjoncteur, que se passe-t-il ?",o:["Rien","Le courant augmente","Le disjoncteur se déclenche","La tension diminue"],a:2,th:'electricite'},
+  {t:'⚡ Électricité',q:"Comment calculer la résistance d'un conducteur connaissant U et I ?",o:["R = U + I","R = U × I","R = U / I","R = I / U"],a:2,th:'electricite'},
+  {t:'⚡ Électricité',q:"Un conducteur traversé par I=40mA sous U=6V. Sa résistance est :",o:["0,24 Ω","6,04 Ω","150 Ω","240 Ω"],a:2,th:'electricite'},
+  {t:'⚡ Électricité',q:"La puissance d'un conducteur I=40mA, R=150Ω est :",o:["0,24 W","6 W","60 W","0,06 W"],a:0,th:'electricite'},
+  {t:'⚡ Électricité',q:"Convertir 0,04 A en mA :",o:["0,004 mA","4 mA","40 mA","400 mA"],a:2,th:'electricite'},
+  {t:'⚡ Électricité',q:"Énergie d'une lampe 6W pendant 120 minutes en Joules :",o:["720 J","7 200 J","43 200 J","720 000 J"],a:2,th:'electricite'},
+  {t:'⚡ Électricité',q:"Un fer de 1500W fonctionne 20 minutes. Énergie en kWh ?",o:["0,5 kWh","30 kWh","500 kWh","1500 kWh"],a:0,th:'electricite'},
+  {t:'⚡ Électricité',q:"Quelle est la résistance d'une lampe (6V ; 6W) ?",o:["1 Ω","6 Ω","36 Ω","0,17 Ω"],a:1,th:'electricite'},
+  {t:'⚡ Électricité',q:"Avec P_max=3000W, un chauffe-eau 1000W et un fer 1500W, combien d'ampoules 60W peut-on allumer ?",o:["6","7","8","9"],a:2,th:'electricite'},
+  {t:'⚡ Électricité',q:"Symbole de la grandeur 'intensité du courant' dans le SI :",o:["U","R","I","P"],a:2,th:'electricite'},
+  {t:'⚡ Électricité',q:"L'unité de la puissance électrique est :",o:["Joule","Volt","Watt","Ampère"],a:2,th:'electricite'},
+  {t:'⚡ Électricité',q:"Si R=88Ω et U=220V, l'intensité est :",o:["2,5 A","19 360 A","0,4 A","88 A"],a:0,th:'electricite'},
+  {t:'⚡ Électricité',q:"Quelle formule permet de calculer l'énergie en kWh ?",o:["E = P(kW) × t(h)","E = U × I × R","E = P/t","E = R × I²"],a:0,th:'electricite'},
+
+  // FORCES
+  {t:'🎯 Forces',q:"Le poids est une force :",o:["De contact","À distance","De frottement","Magnétique"],a:1,th:'forces'},
+  {t:'🎯 Forces',q:"Un solide de masse m=500g. Son poids avec g=10N/kg est :",o:["500 N","5000 N","5 N","50 N"],a:2,th:'forces'},
+  {t:'🎯 Forces',q:"La condition d'équilibre d'un solide soumis à deux forces est :",o:["F1 = F2","F1 + F2 = 1","F1⃗ + F2⃗ = 0⃗","F1 > F2"],a:2,th:'forces'},
+  {t:'🎯 Forces',q:"L'unité de force dans le SI est :",o:["Kilogramme (kg)","Newton (N)","Joule (J)","Pascal (Pa)"],a:1,th:'forces'},
+  {t:'🎯 Forces',q:"La tension du fil exercée sur un solide suspendu est :",o:["Une force à distance","Une force de contact","Une force magnétique","Une force électrique"],a:1,th:'forces'},
+  {t:'🎯 Forces',q:"Quel appareil mesure l'intensité d'une force ?",o:["Voltmètre","Baromètre","Dynamomètre","pH-mètre"],a:2,th:'forces'},
+  {t:'🎯 Forces',q:"Un solide de 200g suspendu à un fil est en équilibre. La valeur de la tension du fil est :",o:["0,2 N","2 N","20 N","200 N"],a:1,th:'forces'},
+  {t:'🎯 Forces',q:"Le poids agit :",o:["Vers le haut","Horizontalement","Vers le bas","Dans toutes les directions"],a:2,th:'forces'},
+  {t:'🎯 Forces',q:"La réaction de la pelouse sur une balle est une force :",o:["À distance","De contact","Gravitationnelle","Électrique"],a:1,th:'forces'},
+  {t:'🎯 Forces',q:"Pour une balle P=4,41N posée au sol à l'équilibre, la réaction du sol R vaut :",o:["0 N","4,41 N","9,81 N","2,20 N"],a:1,th:'forces'},
+  {t:'🎯 Forces',q:"La masse d'une balle avec P=4,41N et g=9,8N/kg est :",o:["43,2 g","450 g","4,5 kg","9,8 g"],a:1,th:'forces'},
+  {t:'🎯 Forces',q:"Si on choisit l'échelle 1cm→4,41N, la flèche représentant P=4,41N mesure :",o:["4,41 cm","2 cm","1 cm","0,5 cm"],a:2,th:'forces'},
+  {t:'🎯 Forces',q:"Le point d'application du poids est :",o:["Le point de contact avec le sol","Le centre de gravité (G)","Le sommet de l'objet","N'importe quel point"],a:1,th:'forces'},
+  {t:'🎯 Forces',q:"Une force est représentée par :",o:["Un point","Un cercle","Un vecteur (flèche)","Un scalaire"],a:2,th:'forces'},
+  {t:'🎯 Forces',q:"Si la somme vectorielle des forces sur un solide est nulle, le solide est :",o:["En mouvement accéléré","En chute libre","En équilibre","En rotation"],a:2,th:'forces'},
+  {t:'🎯 Forces',q:"Le poids est toujours :",o:["Horizontal","Vertical","Oblique","Variable"],a:1,th:'forces'},
+  {t:'🎯 Forces',q:"Quelle est la formule du poids ?",o:["P = m/g","P = m + g","P = m × g","P = g/m"],a:2,th:'forces'},
+  {t:'🎯 Forces',q:"g = 10 N/kg signifie :",o:["1 kg pèse 10 N sur Terre","1 N pèse 10 kg","g est une masse","g varie beaucoup sur Terre"],a:0,th:'forces'},
+  {t:'🎯 Forces',q:"Un objet en équilibre sur une table : quelles forces agissent ?",o:["Uniquement le poids","Poids et réaction de la table","Tension et poussée","Aucune force"],a:1,th:'forces'},
+  {t:'🎯 Forces',q:"Convertir 200 g en kg :",o:["2 kg","0,002 kg","0,2 kg","20 kg"],a:2,th:'forces'},
+
+  // OXYDATION
+  {t:'🔥 Oxydation',q:"L'oxydation est la réaction d'un corps avec :",o:["L'eau (H₂O)","Le dioxygène (O₂)","Le dioxyde de carbone (CO₂)","L'azote (N₂)"],a:1,th:'oxydation'},
+  {t:'🔥 Oxydation',q:"La formule de l'alumine (oxyde d'aluminium) est :",o:["AlO","Al₂O","Al₂O₃","AlO₂"],a:2,th:'oxydation'},
+  {t:'🔥 Oxydation',q:"L'équation équilibrée de la combustion de l'aluminium est :",o:["Al + O₂ → AlO","2Al + O₂ → Al₂O","4Al + 3O₂ → 2Al₂O₃","Al + 3O → Al₂O₃"],a:2,th:'oxydation'},
+  {t:'🔥 Oxydation',q:"Pourquoi l'aluminium ne continue pas à se corroder après la première couche d'oxyde ?",o:["Il n'a pas assez d'oxygène","La couche d'Al₂O₃ est protectrice","L'aluminium est trop lourd","La rouille s'arrête seule"],a:1,th:'oxydation'},
+  {t:'🔥 Oxydation',q:"L'équation de la combustion du carbone est :",o:["C + O → CO","C + O₂ → CO₂","2C + O₂ → 2CO","C + 2O₂ → CO₂"],a:1,th:'oxydation'},
+  {t:'🔥 Oxydation',q:"La rouille du fer correspond à :",o:["FeO","Fe₂O₃","FeCl₂","Fe₃O₄"],a:1,th:'oxydation'},
+  {t:'🔥 Oxydation',q:"Dans une réaction d'oxydation, le réducteur est :",o:["Le dioxygène","Le produit","Le métal (Fe, Al...)","L'eau"],a:2,th:'oxydation'},
+  {t:'🔥 Oxydation',q:"L'équation 4Fe + 3O₂ → 2Fe₂O₃ est :",o:["Non équilibrée","Équilibrée","Impossible","Incorrecte"],a:1,th:'oxydation'},
+  {t:'🔥 Oxydation',q:"Le dioxygène O₂ joue le rôle de :",o:["Réducteur","Oxydant","Catalyseur","Solvant"],a:1,th:'oxydation'},
+  {t:'🔥 Oxydation',q:"Le produit de la réaction entre Al et O₂ est :",o:["AlO₃","Al₂O","Al₂O₃","AlO₂"],a:2,th:'oxydation'},
+  {t:'🔥 Oxydation',q:"Une combustion rapide produit :",o:["Uniquement de la chaleur","Chaleur, lumière et gaz","Uniquement de la lumière","De l'eau"],a:1,th:'oxydation'},
+  {t:'🔥 Oxydation',q:"La combustion lente se produit par exemple lors de :",o:["L'explosion d'un gaz","La corrosion du fer à l'air","La flamme d'une bougie","Le soudage"],a:1,th:'oxydation'},
+  {t:'🔥 Oxydation',q:"Dans 4Al + 3O₂ → 2Al₂O₃, combien d'atomes d'Al y a-t-il à droite ?",o:["1","2","4","6"],a:2,th:'oxydation'},
+  {t:'🔥 Oxydation',q:"Dans C + O₂ → CO₂, quel est le réactif ?",o:["CO₂","C et O₂","Uniquement O₂","Uniquement C"],a:1,th:'oxydation'},
+  {t:'🔥 Oxydation',q:"Une équation chimique est équilibrée quand :",o:["Les produits sont plus lourds","Le nombre d'atomes est égal des deux côtés","Il y a plus de réactifs","Il y a exactement 2 produits"],a:1,th:'oxydation'},
+  {t:'🔥 Oxydation',q:"La magnétite (oxyde ferreux-ferrique) a pour formule :",o:["FeO","Fe₂O₃","Fe₃O₄","FeCl₂"],a:2,th:'oxydation'},
+  {t:'🔥 Oxydation',q:"Lors de l'équilibrage d'une équation, on peut :",o:["Changer les indices dans les formules","Ajouter des coefficients","Supprimer des atomes","Changer les formules"],a:1,th:'oxydation'},
+  {t:'🔥 Oxydation',q:"L'aluminium est utilisé pour les cannettes car :",o:["Il est très lourd","Il forme une couche protectrice naturelle","Il ne réagit jamais","Il est moins cher que le plastique"],a:1,th:'oxydation'},
+  {t:'🔥 Oxydation',q:"Lors de la combustion de l'aluminium, quel gaz est consommé ?",o:["CO₂","N₂","O₂","H₂"],a:2,th:'oxydation'},
+
+  // PH
+  {t:'🧪 pH',q:"Le pH d'une solution neutre est :",o:["0","7","14","Indéfini"],a:1,th:'ph'},
+  {t:'🧪 pH',q:"Le pH de l'acide chlorhydrique est 2. Cette solution est :",o:["Neutre","Légèrement acide","Très acide","Basique"],a:2,th:'ph'},
+  {t:'🧪 pH',q:"L'instrument qui mesure le pH avec précision est :",o:["Le thermomètre","Le papier pH","Le pH-mètre","Le voltmètre"],a:2,th:'ph'},
+  {t:'🧪 pH',q:"Lorsqu'on dilue une solution basique, son pH :",o:["Augmente","Reste identique","Diminue","Devient négatif"],a:2,th:'ph'},
+  {t:'🧪 pH',q:"L'eau de Javel a un pH de 12. Elle est :",o:["Neutre","Acide","Fortement basique","Légèrement acide"],a:2,th:'ph'},
+  {t:'🧪 pH',q:"La concentration massique s'exprime en :",o:["g","L","g/L","mol/L"],a:2,th:'ph'},
+  {t:'🧪 pH',q:"Cm = m/V. Si m=15g et V=0,5L, alors Cm vaut :",o:["7,5 g/L","30 g/L","0,033 g/L","15,5 g/L"],a:1,th:'ph'},
+  {t:'🧪 pH',q:"Le soluté est :",o:["Le liquide dans lequel on dissout","La substance qu'on dissout","La solution finale","Le mélange"],a:1,th:'ph'},
+  {t:'🧪 pH',q:"L'hydroxyde de sodium NaOH est :",o:["Un acide fort","Une base forte","Un sel neutre","Un gaz"],a:1,th:'ph'},
+  {t:'🧪 pH',q:"Ajouter de l'eau pure à une solution acide s'appelle :",o:["Saturation","Evaporation","Dilution","Précipitation"],a:2,th:'ph'},
+  {t:'🧪 pH',q:"Classer du plus acide au plus basique : pH=12, pH=7, pH=2, pH=5",o:["12,7,5,2","2,5,7,12","7,12,2,5","5,2,12,7"],a:1,th:'ph'},
+  {t:'🧪 pH',q:"Le papier pH permet une mesure :",o:["Très précise","Exacte","Approximative","Impossible"],a:2,th:'ph'},
+  {t:'🧪 pH',q:"Après dilution d'un acide, son pH se rapproche de :",o:["0","7","14","100"],a:1,th:'ph'},
+  {t:'🧪 pH',q:"La soude diluée (NaOH) a un pH qui peut être :",o:["2","7","12","Négatif"],a:2,th:'ph'},
+  {t:'🧪 pH',q:"Si on double le volume d'une solution acide (dilution × 2), son pH :",o:["Double","Augmente légèrement","Diminue de moitié","Ne change pas"],a:1,th:'ph'},
+  {t:'🧪 pH',q:"L'indicateur coloré donne une indication de pH par :",o:["La chaleur","Un changement de couleur","Un son","Une odeur"],a:1,th:'ph'},
+  {t:'🧪 pH',q:"Le pH est un nombre :",o:["Avec unité (pH-mètre)","Sans unité entre 0 et 14","Toujours négatif","Toujours supérieur à 7"],a:1,th:'ph'},
+  {t:'🧪 pH',q:"L'eau du robinet a pH=7,4. Elle est :",o:["Acide","Légèrement basique","Fortement basique","Neutre exactement"],a:1,th:'ph'},
+  {t:'🧪 pH',q:"Un indicateur coloré est :",o:["Toujours rouge en milieu acide","Une substance dont la couleur dépend du pH","Un appareil électronique","Identique au pH-mètre"],a:1,th:'ph'},
+];
+
+let quizQuestions = [];
+let currentQ = 0;
+let score = 0;
+let answered = false;
+let timerInterval = null;
+let timeLeft = 120;
+
+function startQuiz(n) {
+  selectedCount = n;
+  let pool = ALL_QUESTIONS.filter(q => selectedTheme === 'all' || q.th === selectedTheme);
+  pool = pool.sort(() => Math.random() - 0.5);
+  quizQuestions = pool.slice(0, Math.min(n, pool.length));
+  currentQ = 0; score = 0; answered = false;
+  document.getElementById('quiz-start').style.display = 'none';
+  document.getElementById('quiz-result').style.display = 'none';
+  document.getElementById('quiz-play').style.display = 'block';
+  renderQuestion();
+}
+
+function renderQuestion() {
+  if(currentQ >= quizQuestions.length) { showResult(); return; }
+  const q = quizQuestions[currentQ];
+  answered = false;
+  document.getElementById('q-label').textContent = `Question ${currentQ+1}/${quizQuestions.length}`;
+  document.getElementById('q-score').textContent = `Score: ${score}/${currentQ}`;
+  document.getElementById('progress-fill').style.width = `${(currentQ/quizQuestions.length)*100}%`;
+  document.getElementById('next-btn').style.display = 'none';
+  const letters = ['A','B','C','D'];
+  document.getElementById('question-area').innerHTML = `
+    <div class="question-card">
+      <div class="q-theme">${q.t}</div>
+      <div class="q-text">${q.q}</div>
+      <div class="options">
+        ${q.o.map((opt,i) => `<button class="option" onclick="answerQ(${i})" id="opt-${i}">
+          <span class="option-letter">${letters[i]}</span>${opt}
+        </button>`).join('')}
+      </div>
+      <div id="feedback"></div>
+    </div>`;
+  startTimer();
+}
+
+function startTimer() {
+  clearInterval(timerInterval);
+  timeLeft = 120;
+  const circ = document.getElementById('timer-circle');
+  const txt = document.getElementById('timer-text');
+  const ring = document.getElementById('timer-ring');
+  const total = 163.4;
+  function update() {
+    const pct = timeLeft / 120;
+    circ.style.strokeDashoffset = total * (1 - pct);
+    const m = Math.floor(timeLeft/60), s = timeLeft%60;
+    txt.textContent = `${m}:${s<10?'0':''}${s}`;
+    ring.className = 'timer-ring' + (timeLeft<=30?' danger':timeLeft<=60?' warning':'');
+    circ.style.stroke = timeLeft<=30?'#FF4466':timeLeft<=60?'#FF6B35':'#00D4FF';
+  }
+  update();
+  timerInterval = setInterval(() => {
+    timeLeft--;
+    update();
+    if(timeLeft <= 0) { clearInterval(timerInterval); if(!answered) timeUp(); }
+  }, 1000);
+}
+
+function timeUp() {
+  answered = true;
+  const q = quizQuestions[currentQ];
+  document.querySelectorAll('.option').forEach((b,i) => {
+    b.disabled = true;
+    if(i === q.a) b.classList.add('reveal');
+  });
+  document.getElementById('feedback').innerHTML = `<div class="feedback-box wrong-fb">⏰ Temps écoulé ! La bonne réponse était : <strong>${q.o[q.a]}</strong></div>`;
+  document.getElementById('next-btn').style.display = 'inline-flex';
+}
+
+function answerQ(idx) {
+  if(answered) return;
+  answered = true;
+  clearInterval(timerInterval);
+  const q = quizQuestions[currentQ];
+  document.querySelectorAll('.option').forEach((b,i) => {
+    b.disabled = true;
+    if(i === q.a) b.classList.add('correct');
+    else if(i === idx && idx !== q.a) b.classList.add('wrong');
+  });
+  const correct = idx === q.a;
+  if(correct) score++;
+  document.getElementById('feedback').innerHTML = `<div class="feedback-box ${correct?'correct-fb':'wrong-fb'}">${correct?'✅ Correct !':'❌ Incorrect. La bonne réponse : <strong>'+q.o[q.a]+'</strong>'}</div>`;
+  document.getElementById('next-btn').style.display = 'inline-flex';
+  document.getElementById('q-score').textContent = `Score: ${score}/${currentQ+1}`;
+}
+
+function nextQuestion() { currentQ++; renderQuestion(); }
+function skipQuestion() { clearInterval(timerInterval); currentQ++; renderQuestion(); }
+
+function showResult() {
+  clearInterval(timerInterval);
+  document.getElementById('quiz-play').style.display = 'none';
+  const pct = Math.round((score/quizQuestions.length)*100);
+  const msg = pct>=80?'🏆 Excellent !':pct>=60?'👍 Bien joué !':pct>=40?'📚 Continue !':'💪 À réviser !';
+  document.getElementById('quiz-result').style.display = 'block';
+  document.getElementById('quiz-result').innerHTML = `
+    <div class="result-screen">
+      <div class="result-circle">
+        <div class="big">${pct}%</div>
+        <div class="small">${score}/${quizQuestions.length}</div>
+      </div>
+      <div class="result-msg">${msg}</div>
+      <div class="result-sub">${score} bonnes réponses sur ${quizQuestions.length} questions</div>
+      <div class="result-breakdown">
+        <div class="rb-item"><div class="rb-n g">${score}</div><div class="rb-l">Correctes</div></div>
+        <div class="rb-item"><div class="rb-n r">${quizQuestions.length-score}</div><div class="rb-l">Incorrectes</div></div>
+        <div class="rb-item"><div class="rb-n c">${pct}%</div><div class="rb-l">Réussite</div></div>
+      </div>
+      <div style="display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap">
+        <button class="btn btn-cyan" onclick="startQuiz(${quizQuestions.length})">🔄 Recommencer</button>
+        <button class="btn btn-outline" onclick="document.getElementById('quiz-start').style.display='block';document.getElementById('quiz-result').style.display='none'">⚙️ Options</button>
+      </div>
+    </div>`;
+}
+
+// ── FLASHCARDS ──
+const FLASHCARDS = [
+  {th:'⚡ Électricité',q:"Formule de la puissance électrique ?",a:`<span class="fc-formula">P = U × I</span>P en Watts, U en Volts, I en Ampères`},
+  {th:'⚡ Électricité',q:"Formule de la loi d'Ohm ?",a:`<span class="fc-formula">U = R × I</span>U en Volts, R en Ohms, I en Ampères`},
+  {th:'⚡ Électricité',q:"Formule de l'énergie électrique ?",a:`<span class="fc-formula">E = P × t</span>E en Joules (P en W, t en s) ou en kWh (P en kW, t en h)`},
+  {th:'⚡ Électricité',q:"Combien de Joules dans 1 kWh ?",a:`<span class="fc-formula">1 kWh = 3 600 000 J</span>(= 3,6 × 10⁶ J)`},
+  {th:'⚡ Électricité',q:"Comment calculer la résistance avec U et I ?",a:`<span class="fc-formula">R = U / I</span>R en Ohms, U en Volts, I en Ampères`},
+  {th:'⚡ Électricité',q:"Puissance maximale d'une installation (220V ; Imax=10A) ?",a:`<span class="fc-formula">P = U × Imax = 220 × 10 = 2200 W</span>`},
+  {th:'⚡ Électricité',q:"Signification de (220V ; 60W) sur une ampoule ?",a:`Tension nominale : 220V<br>Puissance nominale : 60W<br><span class="fc-formula">I = P/U = 60/220 ≈ 0,27 A</span>`},
+  {th:'⚡ Électricité',q:"Énergie d'un fer 1500W pendant 20 min en kWh ?",a:`<span class="fc-formula">E = P × t = 1,5 kW × (20/60) h = 0,5 kWh</span>`},
+  {th:'⚡ Électricité',q:"Résistance d'une lampe (220V ; 2,5A) ?",a:`<span class="fc-formula">R = U/I = 220/2,5 = 88 Ω</span>`},
+  {th:'⚡ Électricité',q:"Pourquoi un disjoncteur se déclenche ?",a:`Quand l'intensité réelle dépasse l'intensité maximale :<br><span class="fc-formula">I_tot > I_max</span>Il protège l'installation contre la surchauffe.`},
+  {th:'🎯 Forces',q:"Formule du poids ?",a:`<span class="fc-formula">P = m × g</span>P en Newtons, m en kg, g = 10 N/kg (ou 9,8 N/kg)`},
+  {th:'🎯 Forces',q:"Condition d'équilibre d'un solide ?",a:`<span class="fc-formula">ΣF⃗ = 0⃗</span>La somme vectorielle de toutes les forces est nulle.`},
+  {th:'🎯 Forces',q:"Poids d'un solide de 200g (g=10 N/kg) ?",a:`m = 200g = 0,2 kg<br><span class="fc-formula">P = 0,2 × 10 = 2 N</span>`},
+  {th:'🎯 Forces',q:"Tension du fil pour un solide de 200g à l'équilibre ?",a:`À l'équilibre : T = P<br><span class="fc-formula">T = 2 N</span>Direction : verticale, sens : vers le haut`},
+  {th:'🎯 Forces',q:"Poids : force de contact ou à distance ?",a:`Force à <strong>distance</strong> — le poids s'exerce sans contact physique, c'est la force gravitationnelle de la Terre.`},
+  {th:'🎯 Forces',q:"Qu'est-ce qu'un dynamomètre ?",a:`Appareil qui mesure l'intensité d'une force.<br>Unité de mesure : le <span class="fc-formula">Newton (N)</span>`},
+  {th:'🎯 Forces',q:"Masse d'une balle avec P=4,41N et g=9,8N/kg ?",a:`<span class="fc-formula">m = P/g = 4,41/9,8 = 0,45 kg = 450 g</span>`},
+  {th:'🎯 Forces',q:"À l'équilibre, balle posée au sol : quelles forces ?",a:`Poids P⃗ vers le bas (force à distance)<br>Réaction du sol R⃗ vers le haut (force de contact)<br><span class="fc-formula">R = P</span>`},
+  {th:'🔥 Oxydation',q:"Équation de l'oxydation de l'aluminium ?",a:`<span class="fc-formula">4 Al + 3 O₂ → 2 Al₂O₃</span>Alumine : Al₂O₃ (oxyde d'aluminium)`},
+  {th:'🔥 Oxydation',q:"Équation de la rouille du fer ?",a:`<span class="fc-formula">4 Fe + 3 O₂ → 2 Fe₂O₃</span>Oxyde de fer III (rouille)`},
+  {th:'🔥 Oxydation',q:"Équation de la combustion du carbone ?",a:`<span class="fc-formula">C + O₂ → CO₂</span>Produit : dioxyde de carbone`},
+  {th:'🔥 Oxydation',q:"Pourquoi Al résiste à la corrosion mais pas le Fe ?",a:`La couche d'<strong>Al₂O₃ est dense et protectrice</strong> → bloque O₂<br>La rouille Fe₂O₃ est <strong>poreuse</strong> → laisse passer O₂ → corrosion continue`},
+  {th:'🔥 Oxydation',q:"Qu'est-ce que l'oxydant dans une oxydation ?",a:`L'<strong>oxydant</strong> est le dioxygène O₂<br><br>Le <strong>réducteur</strong> est le métal (Fe, Al, C...).<br><span class="fc-formula">métal + O₂ → oxyde</span>`},
+  {th:'🔥 Oxydation',q:"Combien de coefficients dans 4Al + 3O₂ → 2Al₂O₃ ?",a:`4 Al (gauche) → 4 Al dans 2×Al₂O₃ ✓<br>3×2=6 O (gauche) → 6 O dans 2×Al₂O₃ ✓<br><strong>Équilibrée correctement.</strong>`},
+  {th:'🧪 pH',q:"Le pH est compris entre quelles valeurs ?",a:`<span class="fc-formula">0 ≤ pH ≤ 14</span>pH < 7 : acide | pH = 7 : neutre | pH > 7 : basique`},
+  {th:'🧪 pH',q:"Qu'est-ce que la dilution ?",a:`Ajouter du solvant (eau pure) à une solution pour diminuer sa concentration.<br><br>Dilution d'un acide → <span class="fc-formula">pH augmente → se rapproche de 7</span>`},
+  {th:'🧪 pH',q:"Formule de la concentration massique ?",a:`<span class="fc-formula">Cm = m / V</span>m en grammes, V en litres, Cm en g/L`},
+  {th:'🧪 pH',q:"Qu'est-ce qu'un soluté ? Un solvant ?",a:`<strong>Soluté</strong> = la substance dissoute (ex: sel)<br><strong>Solvant</strong> = le liquide dans lequel on dissout (ex: eau)<br><strong>Solution</strong> = soluté + solvant`},
+  {th:'🧪 pH',q:"Comment mesurer le pH précisément ?",a:`Avec un <strong>pH-mètre</strong> → mesure précise (2 décimales)<br>Papier pH → approximatif (comparer la couleur)<br>Indicateur coloré → approximatif (couleur)`},
+  {th:'🧪 pH',q:"Cm=? Si m=15g et V=500mL",a:`V = 500 mL = 0,5 L<br><span class="fc-formula">Cm = m/V = 15/0,5 = 30 g/L</span>`},
+];
+
+let fcIndex = 0;
+function startFlashcards() {
+  document.getElementById('train-menu').style.display = 'none';
+  document.getElementById('train-flashcards').style.display = 'block';
+  document.getElementById('train-revision').style.display = 'none';
+  fcIndex = 0;
+  renderFlashcard();
+}
+function renderFlashcard() {
+  const fc = FLASHCARDS[fcIndex];
+  document.getElementById('fc-theme').textContent = fc.th;
+  document.getElementById('fc-front').textContent = fc.q;
+  document.getElementById('fc-back').innerHTML = fc.a;
+  document.getElementById('fc-counter').textContent = `${fcIndex+1} / ${FLASHCARDS.length}`;
+  document.getElementById('flashcard').classList.remove('flipped');
+}
+function flipCard() { document.getElementById('flashcard').classList.toggle('flipped'); }
+function fcNext() { fcIndex = (fcIndex+1)%FLASHCARDS.length; renderFlashcard(); }
+function fcPrev() { fcIndex = (fcIndex-1+FLASHCARDS.length)%FLASHCARDS.length; renderFlashcard(); }
+
+function startQCMRapide() { showPage('quiz'); }
+function startRevision() {
+  document.getElementById('train-menu').style.display = 'none';
+  document.getElementById('train-flashcards').style.display = 'none';
+  document.getElementById('train-revision').style.display = 'block';
+}
+function showTrainMenu() {
+  document.getElementById('train-menu').style.display = 'block';
+  document.getElementById('train-flashcards').style.display = 'none';
+  document.getElementById('train-revision').style.display = 'none';
+}
+</script>
+</body>
+</html>
